@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spendly — Smart Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="app-wrapper">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">Spendly</span>
+      </div>
+      <p class="tagline">Your money, clearly.</p>
+    </header>
+
+    <!-- SUMMARY CARDS -->
+    <section class="summary-grid">
+      <div class="summary-card card-balance">
+        <div class="card-label">Net Balance</div>
+        <div class="card-amount" id="balance">₹0.00</div>
+        <div class="card-sub">Updated live</div>
+      </div>
+      <div class="summary-card card-income">
+        <div class="card-label">↑ Income</div>
+        <div class="card-amount" id="total-income">₹0.00</div>
+        <div class="card-sub">Total received</div>
+      </div>
+      <div class="summary-card card-expense">
+        <div class="card-label">↓ Expenses</div>
+        <div class="card-amount" id="total-expense">₹0.00</div>
+        <div class="card-sub">Total spent</div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="main-grid">
+
+      <!-- ADD TRANSACTION FORM -->
+      <aside class="form-panel">
+        <h2 class="panel-title" id="form-title">Add Transaction</h2>
+
+        <div class="form-group">
+          <label for="tx-desc">Description</label>
+          <input type="text" id="tx-desc" placeholder="e.g. Lunch, Salary…" autocomplete="off"/>
+        </div>
+
+        <div class="form-group">
+          <label for="tx-amount">Amount (₹)</label>
+          <input type="number" id="tx-amount" placeholder="0.00" min="0" step="0.01"/>
+        </div>
+
+        <div class="form-group">
+          <label>Type</label>
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="btn-expense" onclick="setType('expense')">Expense</button>
+            <button class="toggle-btn" id="btn-income" onclick="setType('income')">Income</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tx-category">Category</label>
+          <select id="tx-category">
+            <option value="food">🍜 Food</option>
+            <option value="travel">✈️ Travel</option>
+            <option value="shopping">🛍️ Shopping</option>
+            <option value="health">💊 Health</option>
+            <option value="entertainment">🎬 Entertainment</option>
+            <option value="salary">💼 Salary</option>
+            <option value="other">📦 Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="tx-date">Date</label>
+          <input type="date" id="tx-date"/>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-primary" onclick="submitTransaction()" id="submit-btn">Add Transaction</button>
+          <button class="btn-ghost" id="cancel-btn" onclick="cancelEdit()" style="display:none">Cancel</button>
+        </div>
+      </aside>
+
+      <!-- TRANSACTIONS LIST -->
+      <section class="list-panel">
+        <div class="list-header">
+          <h2 class="panel-title">Transactions</h2>
+          <div class="filter-row">
+            <button class="filter-chip active" onclick="setFilter('all', this)">All</button>
+            <button class="filter-chip" onclick="setFilter('food', this)">🍜 Food</button>
+            <button class="filter-chip" onclick="setFilter('travel', this)">✈️ Travel</button>
+            <button class="filter-chip" onclick="setFilter('shopping', this)">🛍️ Shopping</button>
+            <button class="filter-chip" onclick="setFilter('health', this)">💊 Health</button>
+            <button class="filter-chip" onclick="setFilter('entertainment', this)">🎬 Entertain</button>
+            <button class="filter-chip" onclick="setFilter('salary', this)">💼 Salary</button>
+            <button class="filter-chip" onclick="setFilter('other', this)">📦 Other</button>
+          </div>
+        </div>
+
+        <div class="tx-list" id="tx-list">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">◎</div>
+            <p>No transactions yet.<br/>Add one to get started!</p>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /main-grid -->
+  </div><!-- /app-wrapper -->
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-icon">⚠</div>
+      <h3>Delete Transaction?</h3>
+      <p>This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-danger" onclick="confirmDelete()">Delete</button>
+        <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
